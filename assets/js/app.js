@@ -553,14 +553,17 @@ $(function () {
             }
 
             if (xhr.status === 405 || (xhr.responseText && xhr.responseText.trim().startsWith('<?php'))) {
+                const isLocal = ['localhost', '127.0.0.1'].includes(window.location.hostname);
                 showAlert(
-                    'Static Server Detected (PHP Not Running)',
-                    'Live Server cannot execute PHP files. Close Live Server, run "php -S localhost:8000" in d:\\colegslop\\assign2, and open http://localhost:8000 instead.'
+                    'PHP Execution Unavailable (HTTP ' + (xhr.status || 'Error') + ')',
+                    isLocal
+                        ? 'Your local static server (such as Live Server) cannot execute PHP files. Run "php -S localhost:8000" in the project folder and open http://localhost:8000.'
+                        : 'The server handled api/submit.php as a static file instead of executing PHP. Ensure Vercel built api/submit.php with the vercel-php runtime.'
                 );
                 return;
             }
 
-            let errorMsg = 'Unable to reach submit.php. Ensure your PHP web server is running.';
+            let errorMsg = 'Unable to reach api/submit.php. Ensure your PHP web server is running.';
             if (xhr.responseJSON && xhr.responseJSON.message) {
                 errorMsg = xhr.responseJSON.message;
             }
