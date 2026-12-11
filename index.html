@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Online Application and Registration Portal — Submit your application and view your formatted registration dossier.">
+    <title>Vanguard Institute — Online Application &amp; Registration</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Application Stylesheet -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <!-- Subtle Ambient Background Mesh -->
+    <div class="bg-canvas" aria-hidden="true"></div>
+
+    <!-- Top Navigation / Brand Bar -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand" aria-label="Vanguard Institute Home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                </span>
+                <span class="brand-text">
+                    <span class="brand-name">Vanguard Institute</span>
+                    <span class="brand-tag">Admissions &amp; Fellowship Portal</span>
+                </span>
+            </a>
+
+            <div class="header-meta">
+                <span class="cohort-badge">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    2026–2027 Cohort Open
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container main-layout">
+        <!-- Left Rail: Context & Live Progress Tracker -->
+        <aside class="sidebar" id="formSidebar">
+            <div class="sidebar-card">
+                <p class="eyebrow">Application Form</p>
+                <h1 class="page-title">Online Registration</h1>
+                <p class="page-subtitle">Complete all required sections below to generate your verified registration dossier.</p>
+
+                <!-- Live Completion Meter -->
+                <div class="progress-widget" aria-live="polite">
+                    <div class="progress-header">
+                        <span class="progress-label">Form Completion</span>
+                        <span class="progress-percent" id="progressPercent">0%</span>
+                    </div>
+                    <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBarTrack">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p class="progress-hint" id="progressHint">Fill in required fields marked with *</p>
+                </div>
+
+                <!-- Section Checklist -->
+                <nav class="section-nav" aria-label="Form sections">
+                    <a href="#section-personal" class="section-nav-item is-active" data-section="section-personal">
+                        <span class="step-badge">1</span>
+                        <span class="step-info">
+                            <span class="step-title">Personal Details</span>
+                            <span class="step-desc">Identity &amp; contact info</span>
+                        </span>
+                        <span class="step-check" aria-hidden="true"></span>
+                    </a>
+                    <a href="#section-academic" class="section-nav-item" data-section="section-academic">
+                        <span class="step-badge">2</span>
+                        <span class="step-info">
+                            <span class="step-title">Program &amp; Skills</span>
+                            <span class="step-desc">Track &amp; technical profile</span>
+                        </span>
+                        <span class="step-check" aria-hidden="true"></span>
+                    </a>
+                    <a href="#section-address" class="section-nav-item" data-section="section-address">
+                        <span class="step-badge">3</span>
+                        <span class="step-info">
+                            <span class="step-title">Address &amp; Statement</span>
+                            <span class="step-desc">Location &amp; motivation</span>
+                        </span>
+                        <span class="step-check" aria-hidden="true"></span>
+                    </a>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <div class="security-note">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                        <span>Validated client-side via jQuery &amp; server-side via PHP.</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Right Column: Form Surface & Success Result Container -->
+        <section class="content-area">
+            <!-- Alert Banner for AJAX / Server Errors -->
+            <div class="alert-banner is-hidden" id="formAlert" role="alert" aria-live="assertive">
+                <div class="alert-icon" aria-hidden="true">!</div>
+                <div class="alert-body">
+                    <strong class="alert-title" id="formAlertTitle">Submission Issue</strong>
+                    <p class="alert-message" id="formAlertMessage"></p>
+                </div>
+                <button type="button" class="alert-close" id="closeAlertBtn" aria-label="Dismiss alert">&times;</button>
+            </div>
+
+            <!-- Application Form Card -->
+            <div class="form-card" id="applicationFormContainer">
+                <form id="registrationForm" action="submit.php" method="POST" novalidate>
+                    <!-- Section 1: Personal Information -->
+                    <fieldset class="form-section" id="section-personal">
+                        <legend class="section-header">
+                            <span class="section-number">01</span>
+                            <div>
+                                <h2 class="section-title">Personal Information</h2>
+                                <p class="section-subtitle">Provide your legal name and primary contact details.</p>
+                            </div>
+                        </legend>
+
+                        <div class="form-grid">
+                            <div class="field-group">
+                                <label for="firstName" class="field-label">First Name <span class="req">*</span></label>
+                                <input type="text" id="firstName" name="first_name" class="field-input" placeholder="e.g. Aarav" autocomplete="given-name" required>
+                                <span class="field-error" id="error-firstName"></span>
+                            </div>
+
+                            <div class="field-group">
+                                <label for="lastName" class="field-label">Last Name <span class="req">*</span></label>
+                                <input type="text" id="lastName" name="last_name" class="field-input" placeholder="e.g. Sharma" autocomplete="family-name" required>
+                                <span class="field-error" id="error-lastName"></span>
+                            </div>
+
+                            <div class="field-group">
+                                <label for="email" class="field-label">Email Address <span class="req">*</span></label>
+                                <input type="email" id="email" name="email" class="field-input" placeholder="name@example.com" autocomplete="email" required>
+                                <span class="field-error" id="error-email"></span>
+                            </div>
+
+                            <div class="field-group">
+                                <label for="phone" class="field-label">Phone Number <span class="req">*</span></label>
+                                <input type="tel" id="phone" name="phone" class="field-input" placeholder="+91 98765 43210" autocomplete="tel" required>
+                                <span class="field-error" id="error-phone"></span>
+                            </div>
+
+                            <div class="field-group">
+                                <label for="dob" class="field-label">Date of Birth <span class="req">*</span></label>
+                                <input type="date" id="dob" name="dob" class="field-input" required>
+                                <span class="field-error" id="error-dob"></span>
+                            </div>
+
+                            <div class="field-group">
+                                <span class="field-label" id="gender-label">Gender <span class="req">*</span></span>
+                                <div class="segmented-control" role="radiogroup" aria-labelledby="gender-label">
+                                    <label class="segment-option">
+                                        <input type="radio" name="gender" value="Male" required>
+                                        <span>Male</span>
+                                    </label>
+                                    <label class="segment-option">
+                                        <input type="radio" name="gender" value="Female">
+                                        <span>Female</span>
+                                    </label>
+                                    <label class="segment-option">
+                                        <input type="radio" name="gender" value="Non-binary">
+                                        <span>Non-binary</span>
+                                    </label>
+                                    <label class="segment-option">
+                                        <input type="radio" name="gender" value="Prefer not to say">
+                                        <span>Other</span>
+                                    </label>
+                                </div>
+                                <span class="field-error" id="error-gender"></span>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <hr class="section-divider">
+
+                    <!-- Section 2: Academic & Program Selection -->
+                    <fieldset class="form-section" id="section-academic">
+                        <legend class="section-header">
+                            <span class="section-number">02</span>
+                            <div>
+                                <h2 class="section-title">Academic &amp; Program Track</h2>
+                                <p class="section-subtitle">Select your educational background and preferred specialization.</p>
+                            </div>
+                        </legend>
+
+                        <div class="form-grid">
+                            <div class="field-group">
+                                <label for="qualification" class="field-label">Highest Qualification <span class="req">*</span></label>
+                                <div class="select-wrapper">
+                                    <select id="qualification" name="qualification" class="field-input field-select" required>
+                                        <option value="" disabled selected>Select qualification...</option>
+                                        <option value="High School / Diploma">High School / Diploma</option>
+                                        <option value="Bachelor's Degree (Pursuing)">Bachelor's Degree (Pursuing)</option>
+                                        <option value="Bachelor's Degree (Completed)">Bachelor's Degree (Completed)</option>
+                                        <option value="Master's Degree">Master's Degree</option>
+                                        <option value="Doctorate (Ph.D.)">Doctorate (Ph.D.)</option>
+                                    </select>
+                                </div>
+                                <span class="field-error" id="error-qualification"></span>
+                            </div>
+
+                            <div class="field-group">
+                                <label for="institution" class="field-label">Institution / Organization <span class="req">*</span></label>
+                                <input type="text" id="institution" name="institution" class="field-input" placeholder="e.g. National Institute of Technology" required>
+                                <span class="field-error" id="error-institution"></span>
+                            </div>
+
+                            <!-- Program Track Visual Cards -->
+                            <div class="field-group field-full">
+                                <span class="field-label" id="program-label">Preferred Program Track <span class="req">*</span></span>
+                                <div class="track-grid" role="radiogroup" aria-labelledby="program-label">
+                                    <label class="track-card">
+                                        <input type="radio" name="program_track" value="Full-Stack Engineering" required>
+                                        <span class="track-content">
+                                            <span class="track-top">
+                                                <span class="track-title">Full-Stack Engineering</span>
+                                                <span class="track-radio-indicator" aria-hidden="true"></span>
+                                            </span>
+                                            <span class="track-desc">Distributed web systems, APIs &amp; cloud architecture</span>
+                                        </span>
+                                    </label>
+
+                                    <label class="track-card">
+                                        <input type="radio" name="program_track" value="Data Science & AI">
+                                        <span class="track-content">
+                                            <span class="track-top">
+                                                <span class="track-title">Data Science &amp; AI</span>
+                                                <span class="track-radio-indicator" aria-hidden="true"></span>
+                                            </span>
+                                            <span class="track-desc">Machine learning pipelines, analytics &amp; LLMs</span>
+                                        </span>
+                                    </label>
+
+                                    <label class="track-card">
+                                        <input type="radio" name="program_track" value="UI/UX & Product Design">
+                                        <span class="track-content">
+                                            <span class="track-top">
+                                                <span class="track-title">UI/UX &amp; Product Design</span>
+                                                <span class="track-radio-indicator" aria-hidden="true"></span>
+                                            </span>
+                                            <span class="track-desc">Design systems, prototyping &amp; human factors</span>
+                                        </span>
+                                    </label>
+
+                                    <label class="track-card">
+                                        <input type="radio" name="program_track" value="Cybersecurity & Networks">
+                                        <span class="track-content">
+                                            <span class="track-top">
+                                                <span class="track-title">Cybersecurity &amp; Networks</span>
+                                                <span class="track-radio-indicator" aria-hidden="true"></span>
+                                            </span>
+                                            <span class="track-desc">Application security, cryptography &amp; defense</span>
+                                        </span>
+                                    </label>
+                                </div>
+                                <span class="field-error" id="error-program_track"></span>
+                            </div>
+
+                            <!-- Technical Skills Multi-select Chips -->
+                            <div class="field-group field-full">
+                                <span class="field-label" id="skills-label">Core Skills &amp; Technologies <span class="field-hint-inline">(Select at least one <span class="req">*</span>)</span></span>
+                                <div class="chip-group" role="group" aria-labelledby="skills-label">
+                                    <label class="skill-chip">
+                                        <input type="checkbox" name="skills[]" value="HTML5 & CSS3">
+                                        <span>HTML5 &amp; CSS3</span>
+                                    </label>
+                                    <label class="skill-chip">
+                                        <input type="checkbox" name="skills[]" value="JavaScript / jQuery">
+                                        <span>JavaScript / jQuery</span>
+                                    </label>
+                                    <label class="skill-chip">
+                                        <input type="checkbox" name="skills[]" value="PHP & MySQL">
+                                        <span>PHP &amp; MySQL</span>
+                                    </label>
+                                    <label class="skill-chip">
+                                        <input type="checkbox" name="skills[]" value="Python">
+                                        <span>Python</span>
+                                    </label>
+                                    <label class="skill-chip">
+                                        <input type="checkbox" name="skills[]" value="React / Node.js">
+                                        <span>React / Node.js</span>
+                                    </label>
+                                    <label class="skill-chip">
+                                        <input type="checkbox" name="skills[]" value="UI/UX Design">
+                                        <span>UI/UX Design</span>
+                                    </label>
+                                    <label class="skill-chip">
+                                        <input type="checkbox" name="skills[]" value="Cloud & DevOps">
+                                        <span>Cloud &amp; DevOps</span>
+                                    </label>
+                                    <label class="skill-chip">
+                                        <input type="checkbox" name="skills[]" value="Data Structures">
+                                        <span>Data Structures</span>
+                                    </label>
+                                </div>
+                                <span class="field-error" id="error-skills"></span>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <hr class="section-divider">
+
+                    <!-- Section 3: Address & Statement of Purpose -->
+                    <fieldset class="form-section" id="section-address">
+                        <legend class="section-header">
+                            <span class="section-number">03</span>
+                            <div>
+                                <h2 class="section-title">Address &amp; Statement</h2>
+                                <p class="section-subtitle">Share your correspondence address and motivation for applying.</p>
+                            </div>
+                        </legend>
+
+                        <div class="form-grid">
+                            <div class="field-group field-full">
+                                <label for="address" class="field-label">Street Address <span class="req">*</span></label>
+                                <input type="text" id="address" name="address" class="field-input" placeholder="Apartment, suite, street name" autocomplete="street-address" required>
+                                <span class="field-error" id="error-address"></span>
+                            </div>
+
+                            <div class="field-group">
+                                <label for="city" class="field-label">City <span class="req">*</span></label>
+                                <input type="text" id="city" name="city" class="field-input" placeholder="e.g. Bengaluru" autocomplete="address-level2" required>
+                                <span class="field-error" id="error-city"></span>
+                            </div>
+
+                            <div class="field-group">
+                                <label for="state" class="field-label">State / Province <span class="req">*</span></label>
+                                <input type="text" id="state" name="state" class="field-input" placeholder="e.g. Karnataka" autocomplete="address-level1" required>
+                                <span class="field-error" id="error-state"></span>
+                            </div>
+
+                            <div class="field-group">
+                                <label for="postalCode" class="field-label">Postal / ZIP Code <span class="req">*</span></label>
+                                <input type="text" id="postalCode" name="postal_code" class="field-input" placeholder="e.g. 560001" autocomplete="postal-code" required>
+                                <span class="field-error" id="error-postalCode"></span>
+                            </div>
+
+                            <div class="field-group">
+                                <label for="country" class="field-label">Country <span class="req">*</span></label>
+                                <input type="text" id="country" name="country" class="field-input" placeholder="e.g. India" autocomplete="country-name" required>
+                                <span class="field-error" id="error-country"></span>
+                            </div>
+
+                            <div class="field-group field-full">
+                                <label for="portfolio" class="field-label">Portfolio / GitHub / LinkedIn URL <span class="field-optional">(Optional)</span></label>
+                                <input type="url" id="portfolio" name="portfolio" class="field-input" placeholder="https://github.com/username">
+                                <span class="field-error" id="error-portfolio"></span>
+                            </div>
+
+                            <div class="field-group field-full">
+                                <div class="label-row">
+                                    <label for="statement" class="field-label">Statement of Purpose <span class="req">*</span></label>
+                                    <span class="char-counter" id="charCounter">0 / 500</span>
+                                </div>
+                                <textarea id="statement" name="statement" class="field-input field-textarea" rows="4" maxlength="500" placeholder="Briefly describe your goals, relevant projects, and why you want to join this program (min. 20 characters)..." required></textarea>
+                                <span class="field-error" id="error-statement"></span>
+                            </div>
+
+                            <div class="field-group field-full">
+                                <label class="checkbox-card">
+                                    <input type="checkbox" id="declaration" name="declaration" value="accepted" required>
+                                    <span class="checkbox-box" aria-hidden="true"></span>
+                                    <span class="checkbox-text">
+                                        I certify that the information submitted in this application is accurate and complete to the best of my knowledge. <span class="req">*</span>
+                                    </span>
+                                </label>
+                                <span class="field-error" id="error-declaration"></span>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Form Actions Bar -->
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-ghost" id="resetBtn">Reset Form</button>
+                        <button type="submit" class="btn btn-primary" id="submitBtn">
+                            <span class="btn-label">Submit Application</span>
+                            <span class="btn-spinner" aria-hidden="true"></span>
+                            <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                                <polyline points="12 5 19 12 12 19"/>
+                            </svg>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Success Output: Formatted Registration Dossier (Populated on Success via jQuery + PHP) -->
+            <div class="dossier-wrapper is-hidden" id="dossierContainer" aria-live="polite">
+                <!-- Populated dynamically from PHP JSON response -->
+            </div>
+        </section>
+    </main>
+
+    <!-- jQuery 3.7.1 CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <!-- Application Logic -->
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
